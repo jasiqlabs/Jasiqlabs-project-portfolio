@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>JASIQ Labs — AI-Powered SaaS &amp; Product Engineering</title>
+  <meta
+    name="description"
+    content="JASIQ Labs (jasiqlabs.com) engineers AI-powered SaaS platforms, intelligent automation, enterprise ERPs, and production mobile applications."
+  />
+
+  <!-- Prevent theme flash before first paint -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('jasiq-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (saved === 'dark' || (!saved && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN with Dark Mode & JASIQ Labs Tokens -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              primary: '#1E3A8A',
+              accent: '#2563EB',
+            },
+            canvas: '#F8FAFC',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-[#F8FAFC] text-[#0F172A] dark:bg-[#0B1120] dark:text-[#F8FAFC] selection:bg-[#1E3A8A] selection:text-white">
+
+  <!-- =====================================================================
+       1. STICKY GLASSMORPHIC NAVIGATION BAR
+       ===================================================================== -->
+  <header class="glass-nav sticky top-0 z-40">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+      <!-- Company Logo & Wordmark -->
+      <a href="#overview" class="flex items-center gap-3 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]">
+        <div class="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#E2E8F0] bg-[#0F172A] shadow-sm dark:border-slate-700">
+          <img
+            id="company-logo"
+            src="assets/logo.png"
+            alt="JASIQ Labs logo"
+            class="h-full w-full object-cover"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <span class="hidden h-full w-full items-center justify-center text-sm font-bold tracking-tight text-white">
+            JQ
+          </span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-display text-lg font-bold leading-none tracking-tight text-[#0F172A] dark:text-white">
+            JASIQ <span class="text-[#1E3A8A] dark:text-blue-400">Labs</span>
+          </span>
+          <span class="mt-0.5 text-[11px] font-medium uppercase tracking-wide text-[#94A3B8]">
+            jasiqlabs.com
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav aria-label="Primary Navigation" class="hidden items-center gap-8 text-sm font-medium text-[#475569] dark:text-slate-300 md:flex">
+        <a href="#overview" class="transition-colors hover:text-[#1E3A8A] dark:hover:text-blue-400">Overview</a>
+        <a href="#portfolio" class="transition-colors hover:text-[#1E3A8A] dark:hover:text-blue-400">Portfolio</a>
+        <a href="#leadership" class="transition-colors hover:text-[#1E3A8A] dark:hover:text-blue-400">Leadership</a>
+        <a href="#contact" class="transition-colors hover:text-[#1E3A8A] dark:hover:text-blue-400">Contact</a>
+      </nav>
+
+      <!-- Theme Toggle, Action Button & Mobile Menu -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Light / Dark Theme Toggle -->
+        <button
+          type="button"
+          id="theme-toggle-btn"
+          aria-label="Toggle dark mode"
+          aria-pressed="false"
+          title="Switch theme"
+          class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#E2E8F0] bg-white text-[#475569] shadow-sm transition-colors hover:border-[#CBD5E1] hover:text-[#0F172A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-slate-600 dark:hover:text-white"
+        >
+          <!-- Sun icon (shown in dark mode) -->
+          <svg id="theme-icon-sun" class="hidden h-4 w-4 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg id="theme-icon-moon" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+
+        <a
+          href="#contact"
+          class="hidden sm:inline-flex items-center justify-center rounded-full bg-[#1E3A8A] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#2563EB] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2 dark:bg-[#2563EB] dark:hover:bg-blue-500"
+        >
+          Get in Touch
+        </a>
+
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
+          class="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#E2E8F0] bg-white text-[#475569] hover:bg-[#F8FAFC] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 md:hidden"
+        >
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-nav-drawer" hidden class="border-t border-[#E2E8F0] bg-white px-4 py-3 dark:border-slate-800 dark:bg-[#0F172A] md:hidden">
+      <nav aria-label="Mobile Navigation" class="flex flex-col gap-1.5 text-sm font-medium text-[#475569] dark:text-slate-300">
+        <a href="#overview" class="rounded-lg px-3 py-2.5 hover:bg-[#F8FAFC] hover:text-[#1E3A8A] dark:hover:bg-slate-800 dark:hover:text-blue-400">Overview</a>
+        <a href="#portfolio" class="rounded-lg px-3 py-2.5 hover:bg-[#F8FAFC] hover:text-[#1E3A8A] dark:hover:bg-slate-800 dark:hover:text-blue-400">Portfolio</a>
+        <a href="#leadership" class="rounded-lg px-3 py-2.5 hover:bg-[#F8FAFC] hover:text-[#1E3A8A] dark:hover:bg-slate-800 dark:hover:text-blue-400">Leadership</a>
+        <a href="#contact" class="rounded-lg px-3 py-2.5 hover:bg-[#F8FAFC] hover:text-[#1E3A8A] dark:hover:bg-slate-800 dark:hover:text-blue-400">Contact</a>
+        <a href="#contact" class="mt-1 inline-flex items-center justify-center rounded-xl bg-[#1E3A8A] px-4 py-3 text-sm font-semibold text-white dark:bg-[#2563EB] sm:hidden">
+          Get in Touch
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================================================================
+         2. EXECUTIVE HERO SECTION (AI & SaaS Focused, Concise)
+         =================================================================== -->
+    <section id="overview" class="hero-grid-bg relative border-b border-[#E2E8F0] dark:border-slate-800">
+      <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
+        <div class="max-w-4xl">
+          <!-- Top Pill Badge -->
+          <div class="inline-flex items-center gap-2 rounded-full border border-[#BFDBFE] bg-[#EFF6FF] px-3.5 py-1.5 text-xs font-semibold tracking-wide text-[#1E3A8A] dark:border-blue-800/70 dark:bg-blue-950/60 dark:text-blue-300">
+            <span class="h-1.5 w-1.5 rounded-full bg-[#2563EB] dark:bg-blue-400" aria-hidden="true"></span>
+            AI-Powered SaaS &amp; Product Engineering
+          </div>
+
+          <!-- Headline (H1) -->
+          <h1 class="heading-tight mt-6 font-display text-4xl font-extrabold leading-[1.08] text-[#0F172A] dark:text-white sm:text-5xl lg:text-6xl">
+            Building <span class="text-[#1E3A8A] dark:text-blue-400">AI-Powered Platforms</span> &amp; Scalable SaaS Products.
+          </h1>
+
+          <!-- Concise Subheadline -->
+          <p class="mt-5 max-w-2xl text-base leading-relaxed text-[#475569] dark:text-slate-300 sm:text-lg">
+            We engineer intelligent SaaS, trending AI workflows, enterprise ERPs, and Google Play mobile apps—built for speed, automation, and scale.
+          </p>
+
+          <!-- Primary & Secondary CTAs -->
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+            <a
+              href="#portfolio"
+              class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#1E3A8A] px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#2563EB] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2 dark:bg-[#2563EB] dark:hover:bg-blue-500 sm:w-auto"
+            >
+              Explore Our Work
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+
+            <button
+              type="button"
+              id="hero-view-apps-btn"
+              class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#E2E8F0] bg-white px-6 py-3.5 text-sm font-semibold text-[#0F172A] shadow-sm transition-colors hover:border-[#CBD5E1] hover:bg-[#F8FAFC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:hover:border-slate-600 dark:hover:bg-slate-800 sm:w-auto"
+            >
+              <svg class="h-4 w-4 text-[#1E3A8A] dark:text-blue-400" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z" />
+              </svg>
+              View Live Apps
+            </button>
+          </div>
+        </div>
+
+        <!-- Trust Metrics Strip (3-Column Subtle Grid) -->
+        <div class="mt-12 grid grid-cols-1 gap-4 border-t border-[#E2E8F0] pt-8 dark:border-slate-800 sm:grid-cols-3 sm:gap-6">
+          <div class="rounded-xl border border-[#E2E8F0] bg-white/90 p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900/90">
+            <div class="font-display text-2xl font-bold text-[#1E3A8A] dark:text-blue-400">AI &amp; SaaS</div>
+            <div class="mt-1 text-sm font-medium text-[#475569] dark:text-slate-300">Intelligent Automation &amp; Cloud Platforms</div>
+          </div>
+          <div class="rounded-xl border border-[#E2E8F0] bg-white/90 p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900/90">
+            <div class="font-display text-2xl font-bold text-[#1E3A8A] dark:text-blue-400">Web &amp; Mobile</div>
+            <div class="mt-1 text-sm font-medium text-[#475569] dark:text-slate-300">Production ERPs &amp; Google Play Apps</div>
+          </div>
+          <div class="rounded-xl border border-[#E2E8F0] bg-white/90 p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900/90">
+            <div class="font-display text-2xl font-bold text-[#1E3A8A] dark:text-blue-400">100% Delivery</div>
+            <div class="mt-1 text-sm font-medium text-[#475569] dark:text-slate-300">Architecture to Live Deployment</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         3. INTERACTIVE PROJECT PORTFOLIO SHOWCASE
+         =================================================================== -->
+    <section id="portfolio" class="bg-[#F8FAFC] py-16 dark:bg-[#0B1120] sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <!-- Section Header & Filter Tabs -->
+        <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div class="max-w-2xl">
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#2563EB] dark:text-blue-400">
+              AI &amp; SaaS Portfolio
+            </span>
+            <h2 class="heading-tight mt-2 font-display text-3xl font-bold text-[#0F172A] dark:text-white sm:text-4xl">
+              Production Platforms &amp; Active Builds
+            </h2>
+            <p class="mt-2.5 text-base text-[#475569] dark:text-slate-300">
+              Live SaaS, AI-enabled systems, and mobile apps engineered by JASIQ Labs.
+            </p>
+          </div>
+
+          <!-- Interactive Filter Tabs -->
+          <div
+            role="group"
+            aria-label="Filter projects by status or platform"
+            class="filter-tablist gap-2 rounded-xl border border-[#E2E8F0] bg-white p-1.5 shadow-sm dark:border-slate-800 dark:bg-slate-900"
+          >
+            <button
+              type="button"
+              data-filter="all"
+              aria-pressed="true"
+              class="filter-tab rounded-lg border border-transparent px-4 py-2 text-sm font-medium text-[#475569] hover:text-[#0F172A] dark:text-slate-300 dark:hover:text-white"
+            >
+              All Projects
+            </button>
+            <button
+              type="button"
+              data-filter="Delivered"
+              aria-pressed="false"
+              class="filter-tab rounded-lg border border-transparent px-4 py-2 text-sm font-medium text-[#475569] hover:text-[#0F172A] dark:text-slate-300 dark:hover:text-white"
+            >
+              Delivered
+            </button>
+            <button
+              type="button"
+              data-filter="In Progress"
+              aria-pressed="false"
+              class="filter-tab rounded-lg border border-transparent px-4 py-2 text-sm font-medium text-[#475569] hover:text-[#0F172A] dark:text-slate-300 dark:hover:text-white"
+            >
+              In Progress
+            </button>
+            <button
+              type="button"
+              data-filter="Mobile Apps (Play Store)"
+              aria-pressed="false"
+              class="filter-tab rounded-lg border border-transparent px-4 py-2 text-sm font-medium text-[#475569] hover:text-[#0F172A] dark:text-slate-300 dark:hover:text-white"
+            >
+              Mobile Apps (Play Store)
+            </button>
+          </div>
+        </div>
+
+        <!-- 2-Column Project Card Grid (Populated from projectsData in app.js) -->
+        <div id="projects-grid" class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
+          <!-- Cards rendered dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         5. LEADERSHIP & CORE TEAM SECTION
+         =================================================================== -->
+    <section id="leadership" class="border-t border-[#E2E8F0] bg-white py-16 dark:border-slate-800 dark:bg-[#0F172A] sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl">
+          <span class="text-xs font-semibold uppercase tracking-wider text-[#2563EB] dark:text-blue-400">
+            Executive Leadership
+          </span>
+          <h2 class="heading-tight mt-2 font-display text-3xl font-bold text-[#0F172A] dark:text-white sm:text-4xl">
+            Core Leadership Team
+          </h2>
+          <p class="mt-2.5 text-base text-[#475569] dark:text-slate-300">
+            Hands-on engineering and delivery leaders driving AI-first execution.
+          </p>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <!-- Card 1: Alqua Yasmin -->
+          <article class="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-7 transition-colors hover:border-[#CBD5E1] dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700">
+            <div class="flex items-center gap-4">
+              <div
+                aria-hidden="true"
+                class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-[#BFDBFE] bg-[#EFF6FF] font-display text-lg font-bold text-[#1E3A8A] dark:border-blue-800 dark:bg-blue-950 dark:text-blue-300"
+              >
+                AY
+              </div>
+              <div>
+                <h3 class="font-display text-lg font-bold text-[#0F172A] dark:text-white">Alqua Yasmin</h3>
+                <span class="mt-1 inline-flex items-center rounded-md border border-[#BFDBFE] bg-[#EFF6FF] px-2.5 py-0.5 text-xs font-semibold text-[#1E3A8A] dark:border-blue-800 dark:bg-blue-950 dark:text-blue-300">
+                  Director
+                </span>
+              </div>
+            </div>
+            <p class="mt-5 text-sm leading-relaxed text-[#475569] dark:text-slate-300">
+              Strategic vision, corporate governance, and client partnerships.
+            </p>
+          </article>
+
+          <!-- Card 2: Mujahid Saifuzzma -->
+          <article class="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-7 transition-colors hover:border-[#CBD5E1] dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700">
+            <div class="flex items-center gap-4">
+              <div
+                aria-hidden="true"
+                class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-[#BFDBFE] bg-[#EFF6FF] font-display text-lg font-bold text-[#1E3A8A] dark:border-blue-800 dark:bg-blue-950 dark:text-blue-300"
+              >
+                MS
+              </div>
+              <div>
+                <h3 class="font-display text-lg font-bold text-[#0F172A] dark:text-white">Mujahid Saifuzzma</h3>
+                <span class="mt-1 inline-flex items-center rounded-md border border-[#BFDBFE] bg-[#EFF6FF] px-2.5 py-0.5 text-xs font-semibold text-[#1E3A8A] dark:border-blue-800 dark:bg-blue-950 dark:text-blue-300">
+                  Chief Technology Officer (CTO)
+                </span>
+              </div>
+            </div>
+            <p class="mt-5 text-sm leading-relaxed text-[#475569] dark:text-slate-300">
+              System architecture, AI/SaaS innovation, and engineering excellence.
+            </p>
+          </article>
+
+          <!-- Card 3: Md Arbaz Khan -->
+          <article class="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-7 transition-colors hover:border-[#CBD5E1] dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700">
+            <div class="flex items-center gap-4">
+              <div
+                aria-hidden="true"
+                class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-[#BFDBFE] bg-[#EFF6FF] font-display text-lg font-bold text-[#1E3A8A] dark:border-blue-800 dark:bg-blue-950 dark:text-blue-300"
+              >
+                MK
+              </div>
+              <div>
+                <h3 class="font-display text-lg font-bold text-[#0F172A] dark:text-white">Md Arbaz Khan</h3>
+                <span class="mt-1 inline-flex items-center rounded-md border border-[#BFDBFE] bg-[#EFF6FF] px-2.5 py-0.5 text-xs font-semibold text-[#1E3A8A] dark:border-blue-800 dark:bg-blue-950 dark:text-blue-300">
+                  Head of Delivery
+                </span>
+              </div>
+            </div>
+            <p class="mt-5 text-sm leading-relaxed text-[#475569] dark:text-slate-300">
+              Project execution, client operations, and end-to-end product delivery.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       6. CORPORATE FOOTER & DIRECT INQUIRY SECTION
+       ===================================================================== -->
+  <footer id="contact" class="border-t border-slate-800 bg-[#0F172A] text-white dark:bg-[#060A14]">
+    <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
+      <div class="grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8">
+        <!-- Left: Logo / Wordmark & Tagline -->
+        <div>
+          <div class="flex items-center gap-3">
+            <div class="flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl border border-slate-700 bg-slate-900">
+              <img
+                src="assets/logo.png"
+                alt="JASIQ Labs logo"
+                class="h-full w-full object-cover"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <span class="hidden h-full w-full items-center justify-center text-sm font-bold text-white">JQ</span>
+            </div>
+            <span class="font-display text-xl font-bold tracking-tight text-white">
+              JASIQ Labs
+            </span>
+          </div>
+          <p class="mt-4 max-w-sm text-sm leading-relaxed text-[#94A3B8]">
+            Engineering AI-powered SaaS, enterprise ERPs, and mobile applications.
+          </p>
+        </div>
+
+        <!-- Center: Quick Links -->
+        <div>
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-[#94A3B8]">
+            Quick Links
+          </h3>
+          <ul class="mt-4 space-y-3 text-sm text-slate-300">
+            <li>
+              <button type="button" data-footer-filter="Delivered" class="transition-colors hover:text-white">
+                Delivered Projects
+              </button>
+            </li>
+            <li>
+              <button type="button" data-footer-filter="In Progress" class="transition-colors hover:text-white">
+                Ongoing Work
+              </button>
+            </li>
+            <li>
+              <a href="#leadership" class="transition-colors hover:text-white">
+                Leadership
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Right: Direct Contact Details -->
+        <div>
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-[#94A3B8]">
+            Direct Inquiry &amp; Social
+          </h3>
+          <p class="mt-4 text-sm text-slate-300">
+            Ready to launch your next AI or SaaS product? Connect with us directly.
+          </p>
+          <div class="mt-5 flex flex-col gap-2.5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <a
+                href="mailto:support@jasiqlabs.com"
+                class="inline-flex items-center gap-2 rounded-xl bg-[#2563EB] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+              >
+                <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+                support@jasiqlabs.com
+              </a>
+              <a
+                href="https://wa.me/918574315513"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 rounded-xl bg-[#059669] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-emerald-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+              >
+                <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2zm5.82 14.08c-.25.7-1.44 1.34-1.99 1.42-.51.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07s.76-2.18 1.03-2.48c.27-.3.59-.37.79-.37.2 0 .4.01.57.01.18.01.43-.07.67.51.25.6.85 2.07.92 2.22.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.31.39-.45.53-.15.15-.3.31-.13.61.18.3.78 1.29 1.68 2.09 1.16 1.03 2.13 1.35 2.43 1.5.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.08.13.08.73-.17 1.43z" />
+                </svg>
+                WhatsApp: 8574315513
+              </a>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <a
+                href="mailto:arbaz.khan@jasiqlabs.com"
+                class="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800/70 px-3.5 py-2 text-xs font-medium text-slate-200 transition-colors hover:border-slate-600 hover:text-white"
+              >
+                arbaz.khan@jasiqlabs.com
+              </a>
+              <a
+                href="https://www.jasiqlabs.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800/70 px-3.5 py-2 text-xs font-medium text-slate-200 transition-colors hover:border-slate-600 hover:text-white"
+              >
+                jasiqlabs.com
+                <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+              </a>
+              <a
+                href="https://www.instagram.com/jasiqlabsofficial/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="JASIQ Labs on Instagram"
+                class="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800/70 px-3.5 py-2 text-xs font-medium text-slate-200 transition-colors hover:border-slate-600 hover:text-white"
+              >
+                Instagram
+              </a>
+              <a
+                href="https://www.linkedin.com/company/107946520/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="JASIQ Labs on LinkedIn"
+                class="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800/70 px-3.5 py-2 text-xs font-medium text-slate-200 transition-colors hover:border-slate-600 hover:text-white"
+              >
+                LinkedIn
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-slate-800 pt-8 text-xs text-[#94A3B8] sm:flex-row">
+        <p>&copy; 2026 JASIQ Labs Pvt. Ltd. All rights reserved.</p>
+        <p>AI-Powered SaaS &bull; Cloud ERPs &bull; Google Play Mobile Apps</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       4. INTERACTIVE PROJECT DETAIL MODAL (Native <dialog> Top-Layer)
+       ===================================================================== -->
+  <dialog id="project-modal" closedby="any" aria-labelledby="modal-title">
+    <!-- Modal Header -->
+    <div class="flex items-start justify-between gap-4 border-b border-[#E2E8F0] px-4 py-3.5 dark:border-slate-800 sm:px-8 sm:py-4">
+      <div>
+        <div class="flex flex-wrap items-center gap-2" id="modal-badges"></div>
+        <h1 id="modal-title" class="heading-tight mt-2 font-display text-lg font-bold text-[#0F172A] dark:text-white sm:text-2xl">
+          Project Title
+        </h1>
+      </div>
+      <button
+        type="button"
+        id="modal-close-btn"
+        aria-label="Close project details"
+        class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[#E2E8F0] bg-white text-[#475569] transition-colors hover:bg-[#F8FAFC] hover:text-[#0F172A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-white"
+      >
+        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Modal Scrollable Body -->
+    <div class="overflow-y-auto px-4 py-4 sm:px-8 sm:py-6">
+      <!-- Multi-Image Gallery Viewer -->
+      <div class="relative overflow-hidden rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] dark:border-slate-800 dark:bg-slate-900">
+        <div class="aspect-[16/10] w-full overflow-hidden bg-slate-100 dark:bg-slate-950">
+          <img
+            id="modal-main-image"
+            src=""
+            alt=""
+            class="h-full w-full object-contain"
+          />
+        </div>
+
+        <!-- Prev / Next Gallery Controls -->
+        <button
+          type="button"
+          id="gallery-prev-btn"
+          aria-label="Previous screenshot"
+          class="absolute left-3 top-1/2 -translate-y-1/2 rounded-full border border-[#E2E8F0] bg-white/90 p-2 text-[#0F172A] shadow-md backdrop-blur transition hover:bg-white dark:border-slate-700 dark:bg-slate-900/90 dark:text-white dark:hover:bg-slate-800"
+        >
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          id="gallery-next-btn"
+          aria-label="Next screenshot"
+          class="absolute right-3 top-1/2 -translate-y-1/2 rounded-full border border-[#E2E8F0] bg-white/90 p-2 text-[#0F172A] shadow-md backdrop-blur transition hover:bg-white dark:border-slate-700 dark:bg-slate-900/90 dark:text-white dark:hover:bg-slate-800"
+        >
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+
+        <!-- Caption Strip -->
+        <div class="flex items-center justify-between border-t border-[#E2E8F0] bg-white px-4 py-2 text-xs text-[#475569] dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
+          <span id="modal-image-caption" class="font-medium"></span>
+          <span id="modal-image-counter" class="text-[#94A3B8]"></span>
+        </div>
+      </div>
+
+      <!-- Thumbnail Strip -->
+      <div id="modal-thumbnails" class="mt-3 flex gap-3 overflow-x-auto pb-1"></div>
+
+      <!-- Detailed Breakdown -->
+      <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <div class="lg:col-span-2">
+          <h2 class="font-display text-base font-bold text-[#0F172A] dark:text-white">Project Overview</h2>
+          <p id="modal-description" class="mt-2 text-sm leading-relaxed text-[#475569] dark:text-slate-300"></p>
+
+          <h2 class="mt-6 font-display text-base font-bold text-[#0F172A] dark:text-white">Key Capabilities</h2>
+          <ul id="modal-features" class="mt-3 space-y-2 text-sm text-[#475569] dark:text-slate-300"></ul>
+        </div>
+
+        <div class="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-5 dark:border-slate-800 dark:bg-slate-900">
+          <h2 class="font-display text-sm font-bold uppercase tracking-wider text-[#0F172A] dark:text-white">
+            Tech Stack
+          </h2>
+          <div id="modal-tech-stack" class="mt-3 flex flex-wrap gap-2"></div>
+
+          <h2 class="mt-6 font-display text-sm font-bold uppercase tracking-wider text-[#0F172A] dark:text-white">
+            Links &amp; Access
+          </h2>
+          <div id="modal-links" class="mt-3 flex flex-col gap-2.5"></div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

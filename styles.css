@@ -1,0 +1,193 @@
+/* ==========================================================================
+   JASIQ Labs — Corporate Portfolio Stylesheet
+   Light & Dark Theme Tokens + Modern Web Platform Patterns
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+  --brand-primary: #1E3A8A;
+  --brand-accent: #2563EB;
+  --bg-canvas: #F8FAFC;
+  --surface-white: #FFFFFF;
+  --surface-elevated: #FFFFFF;
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #94A3B8;
+  --border-subtle: #E2E8F0;
+  --border-hover: #CBD5E1;
+  --nav-bg: rgba(255, 255, 255, 0.85);
+  --grid-line: rgba(226, 232, 240, 0.5);
+  --shadow-card: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
+  --shadow-card-hover: 0 12px 32px -4px rgba(15, 23, 42, 0.09);
+}
+
+html.dark {
+  color-scheme: dark;
+  --brand-primary: #2563EB;
+  --brand-accent: #3B82F6;
+  --bg-canvas: #0B1120;
+  --surface-white: #0F172A;
+  --surface-elevated: #111827;
+  --text-primary: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  --border-subtle: #1E293B;
+  --border-hover: #334155;
+  --nav-bg: rgba(11, 17, 32, 0.84);
+  --grid-line: rgba(30, 41, 59, 0.55);
+  --shadow-card: 0 4px 20px -2px rgba(0, 0, 0, 0.35);
+  --shadow-card-hover: 0 12px 32px -4px rgba(0, 0, 0, 0.5);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+button, a {
+  touch-action: manipulation;
+}
+
+h1, h2, h3, .font-display {
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.heading-tight {
+  letter-spacing: -0.02em;
+}
+
+/* Sticky Glassmorphic Navigation */
+.glass-nav {
+  background: var(--nav-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+/* Subtle Architectural Grid Background for Hero */
+.hero-grid-bg {
+  background-color: var(--surface-white);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Elevated Card Surface */
+.enterprise-card {
+  background-color: var(--surface-elevated);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.2s ease,
+              background-color 0.2s ease;
+}
+
+.enterprise-card:hover {
+  box-shadow: var(--shadow-card-hover);
+  border-color: var(--border-hover);
+}
+
+/* Single-Row Scrollable Filter Tabs */
+.filter-tablist {
+  display: flex;
+  flex-wrap: nowrap;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-snap-type: inline proximity;
+}
+
+.filter-tablist::-webkit-scrollbar {
+  display: none;
+}
+
+.filter-tab {
+  position: relative;
+  flex: none;
+  scroll-snap-align: start;
+  transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.filter-tab[aria-pressed="true"] {
+  background-color: var(--brand-primary);
+  color: #FFFFFF;
+  border-color: var(--brand-primary);
+}
+
+.filter-tab[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 1rem -1px;
+  border-block-end: 2px solid #93C5FD;
+}
+
+/* Native <dialog> Modal Top-Layer & Scroll Containment */
+dialog#project-modal {
+  margin: auto;
+  padding: 0;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  background-color: var(--surface-elevated);
+  color: var(--text-primary);
+  width: min(960px, calc(100vw - 1.25rem));
+  max-height: calc(100dvh - 1.5rem);
+  box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.35);
+}
+
+@media (min-width: 640px) {
+  dialog#project-modal {
+    width: min(960px, calc(100vw - 2.5rem));
+    max-height: calc(100dvh - 2.5rem);
+  }
+}
+
+dialog#project-modal[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog#project-modal:modal {
+  overscroll-behavior: contain;
+}
+
+dialog#project-modal::backdrop {
+  background-color: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Gallery Thumbnail Active State */
+.gallery-thumb[aria-current="true"] {
+  border-color: var(--brand-accent);
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .enterprise-card,
+  .enterprise-card img {
+    transition: none !important;
+  }
+}
