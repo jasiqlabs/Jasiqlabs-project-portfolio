@@ -290,7 +290,7 @@ const projectsData = [
       'Centralized dispatch, pricing, and SLA monitoring console',
     ],
     techStack: ['React', 'Android APK', 'Node.js', 'Cloud API', 'Real-Time Dispatch'],
-    liveUrl: 'https://all-care-mint-frontend.onrender.com/',
+    liveUrl: 'https://hashqart.in/',
     playStoreUrl: null,
     screenshots: [
       {
